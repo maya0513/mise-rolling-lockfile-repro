@@ -76,20 +76,19 @@ mise lock repro-tool@nightly
 
 `mise upgrade` installs asset 2, but `mise.lock` still records asset 1. The only recovery I found is deleting the entry from `mise.lock` by hand and running `mise lock` again.
 
+### How the reproduction works
+
+- `plugin/` is a minimal vfox plugin with one version, `nightly`, returned as `{ version = "nightly", rolling = true, checksum = <asset sha256> }` from `Available`, with the matching URL and `sha256` from `PreInstall`.
+- `plugin/channel.txt` contains `1` or `2` and selects which asset `nightly` currently points at. The script flips it to simulate the upstream channel moving, then clears the mise cache, standing in for the cache expiring after an upstream move.
+- `assets/` holds the two tiny tarballs. Each contains a `repro-tool` script that prints its number. `repro.sh` serves them over localhost HTTP, standing in for the publisher's download server.
+- `mise.toml` declares the plugin from `./plugin`, requests `repro-tool = "nightly"`, and enables the lockfile. The control case disables the lockfile in its temporary copy.
+
 ## Why this is not the documented behavior
 
 I know [`mise lock --bump` is documented](https://mise.en.dev/dev-tools/mise-lock.html) to keep the locked URL and checksum when the version does not change, even if the publisher rebuilt that version. A rolling version is different: the name is unchanged, but the changed checksum is mise's own signal that the channel moved, and `mise outdated` and `mise upgrade` act on it.
-
 
 ## Also observed
 
 Control case, also in the script: without a lockfile, `mise upgrade` follows the channel from asset 1 to asset 2. The rolling channel itself works; only the lockfile combination is broken.
 
 `mise install --force repro-tool@nightly` also downloads asset 2 and fails with the same checksum mismatch, and the previously installed asset 1 is removed by the failed reinstall. This may be a separate problem; a failed reinstall should not remove the working installation.
-
-## How the reproduction works
-
-- `plugin/` is a minimal vfox plugin with one version, `nightly`, returned as `{ version = "nightly", rolling = true, checksum = <asset sha256> }` from `Available`, with the matching URL and `sha256` from `PreInstall`.
-- `plugin/channel.txt` contains `1` or `2` and selects which asset `nightly` currently points at. The script flips it to simulate the upstream channel moving, then clears the mise cache, standing in for the cache expiring after an upstream move.
-- `assets/` holds the two tiny tarballs. Each contains a `repro-tool` script that prints its number. `repro.sh` serves them over localhost HTTP, standing in for the publisher's download server.
-- `mise.toml` declares the plugin from `./plugin`, requests `repro-tool = "nightly"`, and enables the lockfile. The control case disables the lockfile in its temporary copy.
