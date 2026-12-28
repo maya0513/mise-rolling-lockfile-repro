@@ -15,6 +15,7 @@ I found this while developing my own mise plugin, [vfox-moonbit](https://github.
 The plugin declares one version, `nightly`, with `rolling = true`. `mise.toml` declares the plugin from `./plugin`, requests `repro-tool = "nightly"`, and enables the lockfile:
 
 ```toml
+# mise.toml
 [plugins]
 repro-tool = "./plugin"
 
@@ -28,6 +29,7 @@ lockfile = true
 The channel points at asset 1. `mise install` installs it, and `mise lock` records asset 1's URL and checksum under the version name `nightly`. mise writes seven platform tables, all identical here; one of them is:
 
 ```toml
+# mise.lock
 [[tools.repro-tool]]
 version = "nightly"
 backend = "vfox:repro-tool"
