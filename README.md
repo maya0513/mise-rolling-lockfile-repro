@@ -8,7 +8,9 @@ Combined with `mise.lock`, however, a rolling channel breaks as soon as it moves
 
 I found this while developing my own mise plugin, [vfox-moonbit](https://github.com/maya0513/vfox-moonbit), which has an `rc` channel pointing at the newest MoonBit prerelease. This repository reproduces the same behavior with a small stand-in plugin: a `nightly` channel pointing at two tiny local archives, asset 1 and asset 2.
 
-## Setup
+## Reproduction
+
+### Setup
 
 The plugin declares one version, `nightly`, with `rolling = true`. `mise.toml` declares the plugin from `./plugin`, requests `repro-tool = "nightly"`, and enables the lockfile:
 
@@ -38,7 +40,7 @@ url = "http://127.0.0.1:<port>/repro-tool-1.tar.gz"
 
 Then the channel moves to asset 2 (a different URL and checksum under the same name `nightly`). `mise outdated` reports `repro-tool`, so mise sees the move.
 
-## Steps
+### Steps
 
 ```sh
 ./repro.sh
@@ -48,11 +50,11 @@ Requires `mise`, `bash`, and `python3`. The script runs everything in a temporar
 
 The script checks the same entry two ways. First, it tries to refresh the lock after the move with `mise lock --bump`. Second, it runs `mise install --locked` in a fresh environment with that lockfile, as on another machine or in CI. The script also checks the items under "Also observed" below.
 
-## Expected
+### Expected
 
 One of two consistent behaviors: the lock is refreshed to asset 2, or a locked install uses the locked URL as well as the locked checksum and installs asset 1.
 
-## Actual
+### Actual
 
 In a fresh environment with that lockfile, `mise install --locked` downloads asset 2 and fails with a checksum mismatch against the old locked checksum. The locked URL is not used.
 
