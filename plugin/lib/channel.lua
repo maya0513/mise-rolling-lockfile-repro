@@ -2,7 +2,10 @@ local M = {}
 
 -- The two states the "nightly" channel can point at. In a real plugin these
 -- come from the publisher; here plugin/channel.txt selects one so that
--- repro.sh can simulate the channel moving.
+-- repro.sh can simulate the channel moving. repro.sh passes the channel
+-- file path and the asset server base URL through the environment,
+-- because the port is chosen at runtime and hooks cannot locate the
+-- copied plugin directory.
 local targets = {
     ["1"] = {
         file = "repro-tool-1.tar.gz",
@@ -15,10 +18,10 @@ local targets = {
 }
 
 function M.current()
-    local channel_file = os.getenv("MISE_REPRO_CHANNEL_FILE")
-        or error("MISE_REPRO_CHANNEL_FILE is not set; run ./repro.sh", 0)
-    local base_url = os.getenv("MISE_REPRO_ASSET_BASE_URL")
-        or error("MISE_REPRO_ASSET_BASE_URL is not set; run ./repro.sh", 0)
+    local channel_file = os.getenv("REPRO_CHANNEL_FILE")
+        or error("REPRO_CHANNEL_FILE is not set; run ./repro.sh", 0)
+    local base_url = os.getenv("REPRO_ASSET_BASE_URL")
+        or error("REPRO_ASSET_BASE_URL is not set; run ./repro.sh", 0)
     local handle = io.open(channel_file, "r")
         or error("cannot read " .. channel_file, 0)
     local value = handle:read("*l")
