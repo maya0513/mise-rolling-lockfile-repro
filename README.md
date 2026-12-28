@@ -12,7 +12,7 @@ I found this while developing my own mise plugin, [vfox-moonbit](https://github.
 
 ### Setup
 
-The plugin declares one version, `nightly`, with `rolling = true`. `mise.toml` declares the plugin from `./plugin`, requests `repro-tool = "nightly"`, and enables the lockfile:
+The plugin declares one version, `nightly`, with `rolling = true`. The project configuration is:
 
 ```toml
 # mise.toml
@@ -26,7 +26,7 @@ repro-tool = "nightly"
 lockfile = true
 ```
 
-The channel points at asset 1. `mise install` installs it, and `mise lock` records asset 1's URL and checksum under the version name `nightly`. mise writes seven platform tables, all identical here; one of them is:
+The channel points at asset 1. `mise install` installs it, and `mise lock` records asset 1's URL and checksum under the version name `nightly`. The recorded entry is below (mise writes seven platform tables, all identical here).
 
 ```toml
 # mise.lock
@@ -48,17 +48,17 @@ Then the channel moves to asset 2 (a different URL and checksum under the same n
 ./repro.sh
 ```
 
-Requires `mise`, `bash`, and `python3`. The script runs everything in a temporary directory with isolated mise state and prints a pass/fail line for each step. It exits 0 when the problem reproduces as described below. A pass means the behavior below was observed; if the problem is fixed, the checks fail and the script exits 1. Verified with mise 2026.12.20 linux-x64 (2026-12-27). The script prints the version it runs against.
+Requires `mise`, `bash`, and `python3`. The script runs everything in a temporary directory with isolated mise state and prints a pass/fail line for each step. It exits 0 when the behavior below is observed, and 1 when the checks fail because the problem is fixed. Verified with mise 2026.12.20 linux-x64 (2026-12-27). The script prints the version it runs against.
 
 The script checks the same entry two ways. First, it tries to refresh the lock after the move with `mise lock --bump`. Second, it runs `mise install --locked` in a fresh environment with that lockfile, as on another machine or in CI. The script also checks the items under "Also observed" below.
 
 ### Expected
 
-One of two consistent behaviors: the lock is refreshed to asset 2, or a locked install uses the locked URL as well as the locked checksum and installs asset 1.
+One of two consistent behaviors: the lockfile entry is refreshed to asset 2, or an install with the lockfile uses the recorded URL as well as the recorded checksum and installs asset 1.
 
 ### Actual
 
-In a fresh environment with that lockfile, `mise install --locked` downloads asset 2 and fails with a checksum mismatch against the old locked checksum. The locked URL is not used.
+In a fresh environment with that lockfile, `mise install --locked` downloads asset 2 and fails with a checksum mismatch against the asset 1 checksum recorded in the lockfile. The recorded asset 1 URL is not used.
 
 ```text
 Checksum mismatch for file .../repro-tool-2.tar.gz:
@@ -83,7 +83,7 @@ mise lock repro-tool@nightly
 - `plugin/` is a minimal vfox plugin with one version, `nightly`, returned as `{ version = "nightly", rolling = true, checksum = <asset sha256> }` from `Available`, with the matching URL and `sha256` from `PreInstall`.
 - `plugin/channel.txt` contains `1` or `2` and selects which asset `nightly` currently points at. The script flips it to simulate the upstream channel moving, then clears the mise cache, standing in for the cache expiring after an upstream move.
 - `assets/` holds the two tiny tarballs. Each contains a `repro-tool` script that prints its number. `repro.sh` serves them over localhost HTTP, standing in for the publisher's download server.
-- `mise.toml` declares the plugin from `./plugin`, requests `repro-tool = "nightly"`, and enables the lockfile. The control case disables the lockfile in its temporary copy.
+- The control case disables the lockfile in a temporary copy of `mise.toml`.
 
 ## Why this is not the documented behavior
 
@@ -91,6 +91,6 @@ I know [`mise lock --bump` is documented](https://mise.en.dev/dev-tools/mise-loc
 
 ## Also observed
 
-Control case, also in the script: without a lockfile, `mise upgrade` follows the channel from asset 1 to asset 2. So the channel is followed correctly on its own; the checksum mismatch appears only when a lockfile is present.
+Control case, also in the script: without a lockfile, `mise upgrade` follows the channel from asset 1 to asset 2. The checksum mismatch appears only when a lockfile is present.
 
 `mise install --force repro-tool@nightly` also downloads asset 2 and fails with the same checksum mismatch, and the previously installed asset 1 is removed by the failed reinstall. This may be a separate problem; a failed reinstall should not remove the version that was installed before it.
