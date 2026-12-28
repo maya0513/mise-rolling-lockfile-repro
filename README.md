@@ -15,7 +15,18 @@ I found this while developing my own mise plugin, [vfox-moonbit](https://github.
 
 ## Setup
 
-The plugin declares one version, `nightly`, with `rolling = true`. `mise.toml` declares the plugin from `./plugin`, requests `repro-tool = "nightly"`, and enables the lockfile.
+The plugin declares one version, `nightly`, with `rolling = true`. `mise.toml` declares the plugin from `./plugin`, requests `repro-tool = "nightly"`, and enables the lockfile:
+
+```toml
+[plugins]
+repro-tool = "./plugin"
+
+[tools]
+repro-tool = "nightly"
+
+[settings]
+lockfile = true
+```
 
 The channel points at asset 1. `mise install` installs it, and `mise lock` records asset 1's URL and checksum under the version name `nightly`. mise writes seven platform tables, all identical here; one of them is:
 
@@ -56,7 +67,15 @@ Expected: d5bb0d01d6a13337c38fe83cee55797c5a95d38ea29fbde87a8dfa55fe159bae
 Actual:   15bc8498d23f22e6025b6ec31200cb88ffd2317380bb0b92295a188fddc23ade
 ```
 
-No `mise lock` form changes the entry either: `mise lock`, `mise lock --bump`, `mise lock repro-tool`, `mise lock --bump repro-tool`, and `mise lock repro-tool@nightly` all leave it unchanged.
+No `mise lock` form changes the entry either. All of these succeed and leave it unchanged:
+
+```sh
+mise lock
+mise lock --bump
+mise lock repro-tool
+mise lock --bump repro-tool
+mise lock repro-tool@nightly
+```
 
 `mise upgrade` installs asset 2, but `mise.lock` still records asset 1. The only recovery I found is deleting the entry from `mise.lock` by hand and running `mise lock` again.
 
