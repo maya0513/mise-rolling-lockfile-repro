@@ -2,11 +2,9 @@
 
 mise supports rolling versions: a version name such as `nightly` or `rc` stays the same while its target moves. A plugin returns the name with `rolling = true` and the checksum of the current target, and `mise upgrade` follows the channel when the checksum changes.
 
-mise also supports a lockfile, `mise.lock`, which records the exact version, URL, and checksum that each request resolved to, so that other machines and CI install the same thing.
+I use a rolling channel in a project that also uses `mise.lock`. When the channel moves, the locked entry neither pins nor can be refreshed: a locked install downloads from the new URL and checks it against the old locked checksum, so it always fails, and no `mise lock` command updates the entry.
 
-A locked rolling entry neither pins nor can be refreshed: after the channel moves, a locked install downloads from the new URL and checks it against the old locked checksum, so it always fails, and no `mise lock` command updates the entry.
-
-I maintain [vfox-moonbit](https://github.com/maya0513/vfox-moonbit). On 2026-12-28 I added an `rc` channel to it, pointing at the newest MoonBit prerelease. I wanted to use a rolling channel in a project that also uses `mise.lock`, and move to the channel's new target after it changes, the same way `mise upgrade` follows the channel when there is no lockfile. Before recommending `rc` to lockfile users, I checked what happens when the channel moves. vfox-moonbit's README now tells lockfile users to pin an exact MoonBit version instead. This repository reproduces the same behavior without MoonBit, with a `nightly` channel standing in for `rc`.
+I found this while developing my own mise plugin, [vfox-moonbit](https://github.com/maya0513/vfox-moonbit), which has an `rc` channel pointing at the newest MoonBit prerelease. This repository reproduces the same behavior without MoonBit, with a `nightly` channel standing in for `rc`.
 
 ## Setup
 
