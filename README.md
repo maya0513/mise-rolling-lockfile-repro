@@ -2,7 +2,7 @@
 
 mise supports rolling versions: a version name such as `nightly` or `rc` stays the same while its target moves. A plugin returns the name with `rolling = true` and the checksum of the current target, and `mise upgrade` follows the channel when the checksum changes.
 
-I use a rolling channel in a project that also uses `mise.lock`. When the channel moves, the locked entry neither pins nor can be refreshed: a locked install downloads from the new URL and checks it against the old locked checksum, so it always fails, and no `mise lock` command updates the entry.
+Combined with `mise.lock`, a rolling channel breaks when it moves: the locked entry neither pins nor can be refreshed. A locked install downloads from the new URL and checks it against the old locked checksum, so it always fails, and no `mise lock` command updates the entry.
 
 I found this while developing my own mise plugin, [vfox-moonbit](https://github.com/maya0513/vfox-moonbit), which has an `rc` channel pointing at the newest MoonBit prerelease. This repository reproduces the same behavior with a small stand-in plugin: a `nightly` channel pointing at two tiny local archives, asset 1 and asset 2.
 
