@@ -1,0 +1,8 @@
+[plugins]
+repro-tool = "./plugin"
+
+[tools]
+repro-tool = "nightly"
+
+[settings]
+lockfile = true
