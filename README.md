@@ -80,7 +80,6 @@ mise lock repro-tool@nightly
 
 I know [`mise lock --bump` is documented](https://mise.en.dev/dev-tools/mise-lock.html) to keep the locked URL and checksum when the version does not change, even if the publisher rebuilt that version. A rolling version is different: the name is unchanged, but the changed checksum is mise's own signal that the channel moved, and `mise outdated` and `mise upgrade` act on it.
 
-So the fix I would prefer is for `mise lock --bump` (or `mise upgrade`, which already installs the new target) to refresh the locked URL and checksum to asset 2. Failing that, a locked install could use the locked URL as well as the locked checksum and install asset 1. At minimum, if rolling channels and lockfiles are not meant to combine, mise should warn or error instead of silently leaving a broken state. The current mixture — new URL, old checksum, and no command that refreshes the entry — leaves hand-editing `mise.lock` as the only way out. In any case, there should be a supported way to refresh a rolling entry without editing `mise.lock` by hand.
 
 ## Also observed
 
