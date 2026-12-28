@@ -2,7 +2,7 @@
 
 mise supports rolling versions: a version name such as `nightly` or `rc` stays the same while its target moves. A plugin returns the name with `rolling = true` and the checksum of the current target, and `mise upgrade` follows the channel when the checksum changes.
 
-Combined with `mise.lock`, however, a rolling channel breaks as soon as it moves: the locked entry neither pins nor can be refreshed. A locked install downloads from the new URL but checks it against the old locked checksum, so it always fails, and no `mise lock` command updates the entry to the new target.
+Combined with `mise.lock`, however, a rolling channel can no longer be installed once it moves. The locked entry records the old URL and checksum, but a locked install downloads from the new URL and checks it against the old locked checksum, so it always fails with a checksum mismatch. And no `mise lock` command updates the entry to the new target, so the stale record stays.
 
 ![The channel moves from asset 1 to asset 2 while mise.lock keeps recording asset 1, so a locked install downloads asset 2 and fails the asset 1 checksum check](diagram.svg)
 
@@ -89,6 +89,6 @@ I know [`mise lock --bump` is documented](https://mise.en.dev/dev-tools/mise-loc
 
 ## Also observed
 
-Control case, also in the script: without a lockfile, `mise upgrade` follows the channel from asset 1 to asset 2. The rolling channel itself works; only the lockfile combination is broken.
+Control case, also in the script: without a lockfile, `mise upgrade` follows the channel from asset 1 to asset 2. So the channel is followed correctly on its own; the checksum mismatch appears only when a lockfile is present.
 
-`mise install --force repro-tool@nightly` also downloads asset 2 and fails with the same checksum mismatch, and the previously installed asset 1 is removed by the failed reinstall. This may be a separate problem; a failed reinstall should not remove the working installation.
+`mise install --force repro-tool@nightly` also downloads asset 2 and fails with the same checksum mismatch, and the previously installed asset 1 is removed by the failed reinstall. This may be a separate problem; a failed reinstall should not remove the version that was installed before it.
