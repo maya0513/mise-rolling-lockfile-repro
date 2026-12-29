@@ -6,7 +6,7 @@ Combined with `mise.lock`, however, a rolling channel can no longer be installed
 
 ![The channel moves from asset 1 to asset 2 while mise.lock keeps recording asset 1, so a locked install downloads asset 2 and fails the asset 1 checksum check](diagram.svg)
 
-I found this while developing my own mise plugin, [vfox-moonbit](https://github.com/maya0513/vfox-moonbit), which has an `rc` channel pointing at the newest MoonBit prerelease. This repository reproduces the same behavior with a small stand-in plugin: a `nightly` channel pointing at two tiny local archives, asset 1 and asset 2.
+I found this while developing my own mise plugin, [mise-plugin-moonbit](https://github.com/maya0513/mise-plugin-moonbit), which has an `rc` channel pointing at the newest MoonBit prerelease. This repository reproduces the same behavior with a small stand-in plugin: a `nightly` channel pointing at two tiny local archives, asset 1 and asset 2.
 
 ## Reproduction
 
