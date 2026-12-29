@@ -58,14 +58,14 @@ The main checks are two. One tries to refresh the lock after the move with `mise
 
 Either of these results is expected:
 
-- The lockfile entry is refreshed to asset 2.
-- An install with the lockfile uses the recorded URL as well as the recorded checksum and installs asset 1.
+- `mise lock --bump` or a similar command refreshes the lockfile entry to asset 2.
+- `mise install --locked` in a fresh environment uses the recorded URL as well as the recorded checksum and installs asset 1.
 
 In both cases, what the lockfile records and what gets installed agree.
 
 ### Actual
 
-In a fresh environment with that lockfile, `mise install --locked` downloads asset 2 and fails with a checksum mismatch against the asset 1 checksum recorded in the lockfile. The recorded asset 1 URL is not used.
+In a fresh environment with that lockfile, despite the recorded asset 1 URL, `mise install --locked` downloads asset 2 instead of asset 1 and fails with a checksum mismatch against the recorded asset 1 checksum.
 
 ```text
 Checksum mismatch for file .../repro-tool-2.tar.gz:
