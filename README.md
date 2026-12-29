@@ -1,6 +1,6 @@
 # mise-rolling-lockfile-repro
 
-A rolling version in mise is a channel whose name stays fixed while its target moves to newer builds (for example `nightly` or `rc`). A plugin returns the name with `rolling = true` and the checksum of the current target, and `mise upgrade` follows the channel when the checksum changes.
+mise supports rolling versions: channels whose name stays the same while the target moves to newer builds. A name such as `nightly` or `rc` keeps its spelling, and what it points at is replaced. A plugin returns the name with `rolling = true` and the checksum of the current target, and `mise upgrade` follows the channel when the checksum changes.
 
 Combined with `mise.lock`, however, a rolling channel can no longer be installed once it moves. The locked entry records the old URL and checksum, but a locked install downloads from the new URL and checks it against the old locked checksum, so it always fails with a checksum mismatch. And no `mise lock` command updates the entry to the new target, so the stale record stays.
 
