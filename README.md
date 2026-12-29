@@ -8,6 +8,8 @@ Combined with `mise.lock`, however, a rolling channel can no longer be installed
 
 This repository reproduces that behavior with a small stand-in plugin: a `nightly` channel pointing at two tiny local archives, asset 1 and asset 2.
 
+I found this while developing my own mise plugin, [mise-plugin-moonbit](https://github.com/maya0513/mise-plugin-moonbit), which has an `rc` channel pointing at the newest MoonBit prerelease.
+
 ## Reproduction
 
 ### Setup
@@ -97,5 +99,3 @@ So, because a rolling version keeps its name, neither expected result happens: a
 ## Also observed
 
 Without a lockfile, `mise upgrade` follows the channel from asset 1 to asset 2. The checksum mismatch appears only when a lockfile is present.
-
-I found this while developing my own mise plugin, [mise-plugin-moonbit](https://github.com/maya0513/mise-plugin-moonbit), which has an `rc` channel pointing at the newest MoonBit prerelease.
