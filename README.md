@@ -75,7 +75,7 @@ Expected: d5bb0d01d6a13337c38fe83cee55797c5a95d38ea29fbde87a8dfa55fe159bae
 Actual:   15bc8498d23f22e6025b6ec31200cb88ffd2317380bb0b92295a188fddc23ade
 ```
 
-No `mise lock` form changes the entry either. All of these succeed and leave it unchanged:
+No `mise lock` form changes the entry either. These succeed and leave it unchanged:
 
 ```sh
 mise lock
@@ -92,7 +92,7 @@ So, because a rolling version keeps its name, neither expected result happens: a
 ### How the reproduction works
 
 - `plugin/` is a minimal vfox plugin with one version, `nightly`, returned as `{ version = "nightly", rolling = true, checksum = <asset sha256> }` from `Available`, with the matching URL and `sha256` from `PreInstall`.
-- `plugin/channel.txt` contains `1` or `2` and selects which asset `nightly` currently points at. The script flips it to simulate the upstream channel moving, then clears the mise cache, standing in for the cache expiring after an upstream move.
+- `plugin/channel.txt` contains `1` or `2` and selects which asset `nightly` currently points at. The script switches it to simulate the upstream channel moving, then clears the mise cache, standing in for the cache expiring after an upstream move.
 - `assets/` holds the two tiny tarballs. Each contains a `repro-tool` script that prints its number. `repro.sh` serves them over localhost HTTP, standing in for the publisher's download server.
 - The control case disables the lockfile in a temporary copy of `mise.toml`.
 
