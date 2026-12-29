@@ -96,6 +96,6 @@ So, because a rolling version keeps its name, neither expected result happens: a
 
 ## Also observed
 
-Control case, also in the script: without a lockfile, `mise upgrade` follows the channel from asset 1 to asset 2. The checksum mismatch appears only when a lockfile is present.
+Without a lockfile, `mise upgrade` follows the channel from asset 1 to asset 2. The checksum mismatch appears only when a lockfile is present.
 
-`mise install --force repro-tool@nightly` also downloads asset 2 and fails with the same checksum mismatch, and the previously installed asset 1 is removed by the failed reinstall. This may be a separate problem; a failed reinstall should not remove the version that was installed before it.
+`mise install --force repro-tool@nightly` also downloads asset 2 and fails with the same checksum mismatch, and the previously installed asset 1 is removed by the failed reinstall. This is a separate problem: a failed reinstall should not remove the version that was installed before it.
