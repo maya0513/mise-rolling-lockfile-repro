@@ -52,7 +52,7 @@ Requires `mise`, `bash`, and `python3`.
 
 The script runs a sequence of checks in a temporary directory with isolated mise state: recording the lock, moving the channel, trying to refresh the lock, and installing in a fresh environment. It prints a pass/fail line for each check. Verified with mise 2026.12.20 linux-x64 (2026-12-27).
 
-The problem has two sides: the lock cannot be refreshed, and an install with the lockfile fails. The script checks both. One tries to refresh the lock after the move with `mise lock --bump`. The other runs `mise install --locked` in a fresh environment with that lockfile, as on another machine or in CI. Fixing either side resolves the problem. The script also checks the items under "Also observed" below.
+The script also checks the items under "Also observed" below.
 
 ### Expected
 
@@ -84,6 +84,8 @@ mise lock repro-tool@nightly
 ```
 
 `mise upgrade` installs asset 2, but `mise.lock` still records asset 1. The only recovery I found is deleting the entry from `mise.lock` by hand and running `mise lock` again.
+
+So neither expected result happens: the lock cannot be refreshed, and an install with the lockfile fails. Fixing either side would resolve the problem, but both happen today.
 
 ### How the reproduction works
 
