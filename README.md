@@ -40,7 +40,7 @@ checksum = "sha256:d5bb0d01d6a13337c38fe83cee55797c5a95d38ea29fbde87a8dfa55fe159
 url = "http://127.0.0.1:<port>/repro-tool-1.tar.gz"
 ```
 
-Then the channel moves to asset 2 (a different URL and checksum under the same name `nightly`). `mise outdated` reports `repro-tool`, so mise sees the move.
+Then suppose the channel moves to asset 2 (a different URL and checksum under the same name `nightly`). `mise outdated` reports `repro-tool`, so mise sees the move.
 
 ### Steps
 
