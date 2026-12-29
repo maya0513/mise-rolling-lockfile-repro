@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
 # Reproduce: a rolling channel plus mise.lock.
 #
-# Everything runs in a temporary directory with isolated mise state, so the
-# caller's mise installation and this repository are left untouched.
+# Everything runs in a temporary directory with isolated mise state, so the caller's mise installation and this repository are left untouched.
 # [PASS] means the behaviour described in README.md was observed.
-# Exit status: 0 = problem reproduced, 1 = an assertion did not hold
-# (for example because the problem is fixed), 2 = setup error.
+# Exit status: 0 = problem reproduced, 1 = an assertion did not hold (for example because the problem is fixed), 2 = setup error.
 # Set REPRO_KEEP_TMP=1 to keep the temporary directory and its logs.
 set -u
 set -o pipefail
@@ -18,8 +16,7 @@ if [ -z "$mise_bin" ]; then
     echo "error: mise is not on PATH" >&2
     exit 2
 fi
-# Prefer the system python3: resolving python3 through a mise shim can
-# require trusting this repository's mise.toml, which is only a fixture.
+# Prefer the system python3: resolving python3 through a mise shim can require trusting this repository's mise.toml, which is only a fixture.
 if [ -x /usr/bin/python3 ]; then
     python_bin=/usr/bin/python3
 else
@@ -30,8 +27,7 @@ if [ -z "$python_bin" ]; then
     exit 2
 fi
 
-# Scrub inherited mise/XDG settings so nothing redirects state or changes
-# the experiment; setup_phase sets the values this script wants.
+# Scrub inherited mise/XDG settings so nothing redirects state or changes the experiment; setup_phase sets the values this script wants.
 for var in $(compgen -e MISE_); do unset "$var"; done
 unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME XDG_STATE_HOME GITHUB_TOKEN
 
@@ -58,10 +54,7 @@ fail() { echo "[FAIL] $1"; failures=$((failures + 1)); }
 step() { echo; echo "== $1"; }
 show() { sed 's/^/    /' "$1"; }
 
-# Serve assets/ on a free localhost port. This stands in for the publisher's
-# download server. The port is chosen at runtime, so repro.sh passes the
-# base URL (and the channel file's path, since hooks cannot locate the
-# copied plugin) to the plugin through the environment.
+# Serve assets/ on a free localhost port. This stands in for the publisher's download server. The port is chosen at runtime, so repro.sh passes the base URL (and the channel file's path, since hooks cannot locate the copied plugin) to the plugin through the environment.
 port=$("$python_bin" -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')
 "$python_bin" -m http.server "$port" --bind 127.0.0.1 \
     --directory "$repo_dir/assets" >"$tmp/server.log" 2>&1 &
@@ -103,8 +96,7 @@ setup_phase() {
     cd "$project" || exit 2
 }
 
-# The channel moves: flip the copy's channel file, and drop the cache the
-# way it would eventually expire after an upstream channel moves.
+# The channel moves: flip the copy's channel file, and drop the cache the way it would eventually expire after an upstream channel moves.
 move_channel() {
     printf '2\n' >plugin/channel.txt || exit 2
     rm -rf "$MISE_CACHE_DIR"

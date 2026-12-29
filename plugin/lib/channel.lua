@@ -1,11 +1,6 @@
 local M = {}
 
--- The two states the "nightly" channel can point at. In a real plugin these
--- come from the publisher; here plugin/channel.txt selects one so that
--- repro.sh can simulate the channel moving. repro.sh passes the channel
--- file path and the asset server base URL through the environment,
--- because the port is chosen at runtime and hooks cannot locate the
--- copied plugin directory.
+-- The two states the "nightly" channel can point at. In a real plugin these come from the publisher; here plugin/channel.txt selects one so that repro.sh can simulate the channel moving. repro.sh passes the channel file path and the asset server base URL through the environment, because the port is chosen at runtime and hooks cannot locate the copied plugin directory.
 local targets = {
     ["1"] = {
         file = "repro-tool-1.tar.gz",
