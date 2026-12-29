@@ -94,10 +94,6 @@ So, because a rolling version keeps its name, neither expected result happens: a
 - `assets/` holds the two tiny tarballs. Each contains a `repro-tool` script that prints its number. `repro.sh` serves them over localhost HTTP, standing in for the publisher's download server.
 - The control case disables the lockfile in a temporary copy of `mise.toml`.
 
-## Why this is not the documented behavior
-
-I know [`mise lock --bump` is documented](https://mise.en.dev/dev-tools/mise-lock.html) to keep the locked URL and checksum when the version does not change, even if the publisher rebuilt that version. A rolling version is different: the name is unchanged, but the changed checksum is mise's own signal that the channel moved, and `mise outdated` and `mise upgrade` act on it.
-
 ## Also observed
 
 Control case, also in the script: without a lockfile, `mise upgrade` follows the channel from asset 1 to asset 2. The checksum mismatch appears only when a lockfile is present.
