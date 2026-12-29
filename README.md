@@ -52,11 +52,16 @@ Requires `mise`, `bash`, and `python3`.
 
 The script runs a sequence of checks in a temporary directory with isolated mise state: recording the lock, moving the channel, trying to refresh the lock, and installing in a fresh environment. It prints a pass/fail line for each check. Verified with mise 2026.12.20 linux-x64 (2026-12-27).
 
-Two checks are central. One tries to refresh the lock after the move with `mise lock --bump`. The other runs `mise install --locked` in a fresh environment with that lockfile, as on another machine or in CI. The script also checks the items under "Also observed" below.
+The main checks are two. One tries to refresh the lock after the move with `mise lock --bump`. The other runs `mise install --locked` in a fresh environment with that lockfile, as on another machine or in CI. The script also checks the items under "Also observed" below.
 
 ### Expected
 
-One of two consistent behaviors: the lockfile entry is refreshed to asset 2, or an install with the lockfile uses the recorded URL as well as the recorded checksum and installs asset 1.
+Either of these results is expected:
+
+- The lockfile entry is refreshed to asset 2.
+- An install with the lockfile uses the recorded URL as well as the recorded checksum and installs asset 1.
+
+In both cases, what the lockfile records and what gets installed agree.
 
 ### Actual
 
