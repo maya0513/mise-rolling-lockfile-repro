@@ -17,13 +17,13 @@ The plugin declares one version, `nightly`, with `rolling = true`. The project c
 ```toml
 # mise.toml
 [plugins]
-repro-tool = "./plugin" # the stand-in plugin
+repro-tool = "./plugin"
 
 [tools]
-repro-tool = "nightly" # request the rolling channel
+repro-tool = "nightly"
 
 [settings]
-lockfile = true # enable the lockfile
+lockfile = true
 ```
 
 The channel points at asset 1. `mise install` installs it, and `mise lock` records asset 1's URL and checksum under the version name `nightly`. The recorded entry is below (mise writes seven platform tables, all identical here).
@@ -31,13 +31,13 @@ The channel points at asset 1. `mise install` installs it, and `mise lock` recor
 ```toml
 # mise.lock
 [[tools.repro-tool]]
-version = "nightly" # the version name is the channel name
+version = "nightly" # points at asset 1 at this point
 backend = "vfox:repro-tool"
 specifiers = ["nightly"]
 
 [tools.repro-tool."platforms.linux-x64"]
-checksum = "sha256:d5bb0d01d6a13337c38fe83cee55797c5a95d38ea29fbde87a8dfa55fe159bae" # asset 1 checksum
-url = "http://127.0.0.1:<port>/repro-tool-1.tar.gz" # asset 1 URL
+checksum = "sha256:d5bb0d01d6a13337c38fe83cee55797c5a95d38ea29fbde87a8dfa55fe159bae"
+url = "http://127.0.0.1:<port>/repro-tool-1.tar.gz"
 ```
 
 Then the channel moves to asset 2 (a different URL and checksum under the same name `nightly`). `mise outdated` reports `repro-tool`, so mise sees the move.
