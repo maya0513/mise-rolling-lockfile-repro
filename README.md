@@ -2,7 +2,7 @@
 
 mise supports rolling versions, channels whose name stays the same while the target moves to newer builds. A name such as `nightly` or `rc` keeps its spelling, and what it points at is replaced. A plugin returns the name with `rolling = true` and the checksum of the current target, and `mise upgrade` follows the channel when the checksum changes.
 
-Combined with `mise.lock`, however, a rolling channel can no longer be installed once it moves. The locked entry records the old URL and checksum, but a locked install downloads from the new URL and checks it against the old locked checksum, so it always fails with a checksum mismatch. And no `mise lock` command updates the entry to the new target, so the stale record stays.
+Combined with `mise.lock`, however, a rolling channel can no longer be installed once it moves. The locked entry records the old URL and checksum, but a locked install downloads from the new URL and checks it against the old locked checksum, so it always fails with a checksum mismatch. Also, no `mise lock` command updates the entry to the new target, so the stale record stays.
 
 ![The channel moves from asset 1 to asset 2 while mise.lock keeps recording asset 1, so a locked install downloads asset 2 and fails the asset 1 checksum check](diagram.svg)
 
@@ -17,13 +17,13 @@ The plugin declares one version, `nightly`, with `rolling = true`. The project c
 ```toml
 # mise.toml
 [plugins]
-repro-tool = "./plugin"
+repro-tool = "./plugin" # the stand-in plugin
 
 [tools]
-repro-tool = "nightly"
+repro-tool = "nightly" # request the rolling channel
 
 [settings]
-lockfile = true
+lockfile = true # enable the lockfile
 ```
 
 The channel points at asset 1. `mise install` installs it, and `mise lock` records asset 1's URL and checksum under the version name `nightly`. The recorded entry is below (mise writes seven platform tables, all identical here).
@@ -31,13 +31,13 @@ The channel points at asset 1. `mise install` installs it, and `mise lock` recor
 ```toml
 # mise.lock
 [[tools.repro-tool]]
-version = "nightly"
+version = "nightly" # the version name is the channel name
 backend = "vfox:repro-tool"
 specifiers = ["nightly"]
 
 [tools.repro-tool."platforms.linux-x64"]
-checksum = "sha256:d5bb0d01d6a13337c38fe83cee55797c5a95d38ea29fbde87a8dfa55fe159bae"
-url = "http://127.0.0.1:<port>/repro-tool-1.tar.gz"
+checksum = "sha256:d5bb0d01d6a13337c38fe83cee55797c5a95d38ea29fbde87a8dfa55fe159bae" # asset 1 checksum
+url = "http://127.0.0.1:<port>/repro-tool-1.tar.gz" # asset 1 URL
 ```
 
 Then the channel moves to asset 2 (a different URL and checksum under the same name `nightly`). `mise outdated` reports `repro-tool`, so mise sees the move.
