@@ -58,8 +58,8 @@ The main checks are two. One tries to refresh the lock after the move with `mise
 
 Either of these results is expected:
 
-- `mise lock --bump` or a similar command refreshes the lockfile entry to asset 2.
 - `mise install --locked` in a fresh environment uses the recorded URL as well as the recorded checksum and installs asset 1.
+- `mise lock --bump` or a similar command refreshes the lockfile entry to asset 2.
 
 In both cases, what the lockfile records and what gets installed agree.
 
@@ -85,7 +85,7 @@ mise lock repro-tool@nightly
 
 `mise upgrade` installs asset 2, but `mise.lock` still records asset 1. The only recovery I found is deleting the entry from `mise.lock` by hand and running `mise lock` again.
 
-So neither expected result happens: the lock cannot be refreshed, and an install with the lockfile fails. Fixing either side would resolve the problem, but both happen today.
+So neither expected result happens: an install with the lockfile fails, and the lock cannot be refreshed. Fixing either side would resolve the problem, but both happen today.
 
 ### How the reproduction works
 
