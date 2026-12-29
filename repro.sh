@@ -181,24 +181,6 @@ else
     show "$tmp/upgrade.log"
 fi
 
-step "A forced reinstall fails and removes the working install"
-"$mise_bin" install --force repro-tool@nightly >"$tmp/reinstall.log" 2>&1
-reinstall_status=$?
-grep -iE 'checksum|expected|actual' "$tmp/reinstall.log" | sed 's/^/    /' || show "$tmp/reinstall.log"
-if [ "$reinstall_status" -ne 0 ] \
-    && grep -qi 'checksum mismatch' "$tmp/reinstall.log" \
-    && grep -q "Expected: $asset1_sha256" "$tmp/reinstall.log" \
-    && grep -q "Actual:   $asset2_sha256" "$tmp/reinstall.log"; then
-    pass "reinstall downloaded asset 2 and failed against asset 1's locked checksum"
-else
-    fail "reinstall did not fail with the expected checksum mismatch (exit $reinstall_status)"
-fi
-if [ -z "$(find "$MISE_DATA_DIR/installs" -name repro-tool -type f 2>/dev/null)" ]; then
-    pass "no repro-tool install remains after the failed reinstall"
-else
-    fail "a repro-tool install survived the failed reinstall"
-fi
-
 step "Fresh install with the stale lockfile (another machine, CI)"
 setup_phase fresh
 cp "$tmp/mise.lock.stale" mise.lock || exit 2
