@@ -40,7 +40,7 @@ checksum = "sha256:d5bb0d01d6a13337c38fe83cee55797c5a95d38ea29fbde87a8dfa55fe159
 url = "http://127.0.0.1:<port>/repro-tool-1.tar.gz"
 ```
 
-Then suppose the channel moves to asset 2 (a different URL and checksum under the same name `nightly`). `mise outdated` reports `repro-tool`, so mise sees the move.
+Then suppose the rolling channel moves to asset 2 (the name `nightly` stays, and the URL and checksum change). `mise outdated` reports `repro-tool`, so mise sees the move.
 
 ### Steps
 
@@ -85,7 +85,7 @@ mise lock repro-tool@nightly
 
 `mise upgrade` installs asset 2, but `mise.lock` still records asset 1. The only recovery I found is deleting the entry from `mise.lock` by hand and running `mise lock` again.
 
-So neither expected result happens: an install with the lockfile fails, and the lock cannot be refreshed. Fixing either side would resolve the problem, but both happen today.
+So, because a rolling version keeps its name, neither expected result happens: an install with the lockfile fails, and the lock cannot be refreshed. Fixing either side would resolve the problem, but both happen today.
 
 ### How the reproduction works
 
