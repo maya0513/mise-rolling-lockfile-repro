@@ -44,11 +44,13 @@ Then suppose the channel moves to asset 2 (a different URL and checksum under th
 
 ### Steps
 
+Requires `mise`, `bash`, and `python3`.
+
 ```sh
 ./repro.sh
 ```
 
-Requires `mise`, `bash`, and `python3`. The script runs everything in a temporary directory with isolated mise state and prints a pass/fail line for each step. It exits 0 when the behavior below is observed, and 1 when the checks fail because the problem is fixed. Verified with mise 2026.12.20 linux-x64 (2026-12-27). The script prints the version it runs against.
+The script runs everything in a temporary directory with isolated mise state and prints a pass/fail line for each step. Verified with mise 2026.12.20 linux-x64 (2026-12-27). The script prints the version it runs against.
 
 The script checks the same entry two ways. First, it tries to refresh the lock after the move with `mise lock --bump`. Second, it runs `mise install --locked` in a fresh environment with that lockfile, as on another machine or in CI. The script also checks the items under "Also observed" below.
 
