@@ -1,6 +1,6 @@
 # mise-rolling-lockfile-repro
 
-> This problem was fixed in mise, and the fix was merged on 2026-12-30. This repository is archived.
+> This problem was fixed in mise, and the fix was merged on 2026-12-30 (jdx/mise#17850). This repository is archived.
 
 mise supports rolling versions, channels whose name stays the same while the target moves to newer builds. A name such as `nightly` or `rc` keeps its spelling, and what it points at is replaced. A plugin returns the name with `rolling = true` and the checksum of the current target, and `mise upgrade` follows the channel when the checksum changes.
 
